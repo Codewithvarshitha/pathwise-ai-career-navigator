@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathwise | AI Career Navigator</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><b>✦ PATHWISE</b><nav><a href="#profile">Profile</a><a href="#mentor">Mentor</a><a href="#resume">Resume</a></nav></header>
+<main>
+<div class="hero"><h1>Find your career path</h1><p>Enter your skills and interests to get career matches, skill gaps and a learning roadmap.</p></div>
+<form id="profile" class="panel">
+  <h2>1. Student profile</h2>
+  <label>Name <input id="name" maxlength="60" placeholder="Optional"></label>
+  <label>Skills (comma separated) <input id="skills" placeholder="Python, C, SQL"></label>
+  <label>Interests <textarea id="interests" rows="2" placeholder="AI, data, building apps"></textarea></label>
+  <div class="row">
+    <label>Level <select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+    <label>Hours per week <input id="hours" type="number" min="1" max="40" value="7"></label>
+  </div>
+  <label>Target career <select id="career"><option value="">Best match for me</option>{% for c in careers %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <button>Generate my career plan</button><p class="error" id="planError"></p>
+</form>
+<div id="results" hidden>
+  <section class="panel"><h2 id="greeting">2. Career matches</h2><div id="matches" class="cards"></div></section>
+  <section class="panel"><h2>3. Skill gap</h2><p id="gapTitle"></p><progress id="bar" max="100"></progress><div id="gap"></div></section>
+  <section class="panel"><h2>4. Learning roadmap</h2><p>Tick steps as you finish them.</p><div id="roadmap"></div><button type="button" onclick="print()">Print / save as PDF</button></section>
+</div>
+<section id="mentor" class="panel"><h2>Career mentor</h2><div id="chat" aria-live="polite"></div>
+  <form id="chatForm"><input id="question" aria-label="Question" placeholder="Which project should I build?"><button>Ask</button></form></section>
+<section id="resume" class="panel"><h2>Resume check</h2><p>Compared with your target career. Files are not saved.</p>
+  <form id="resumeForm"><label>Upload PDF or TXT <input type="file" name="file" accept=".pdf,.txt"></label>
+  <label>…or paste the text <textarea name="text" rows="5"></textarea></label><button>Analyse resume</button></form><div id="resumeResult"></div></section>
+<p class="note">Suggestions are exploratory and do not guarantee a job. Scores are simple estimates.</p>
+</main>
+<script src="/static/app.js"></script>
+</body></html>
